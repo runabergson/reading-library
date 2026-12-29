@@ -44,11 +44,11 @@ const nextStory=s=>{const list=ordered(!!s.archived).filter(t=>!t.locked);return
 const THEMES=['Norwegian Everyday Life','Traditions & Celebrations','History & Heritage','Art & Music','Nature & Outdoor Life','Mystery & Humor','Places & Travel'];
 const img=(s,badge=true)=>{
  let asset,cols,rows,offset,ratio;
- if(s.id>=56){asset='traditions-sheet.png';cols=4;rows=2;offset=s.id-56;ratio=1;}
- else if(s.id>=46){asset='a1-story-sheet.png';cols=5;rows=2;offset=s.id-46;ratio=1;}
- else if(s.id>=31){asset='culture-sheet.png';cols=5;rows=3;offset=s.id-31;ratio=1;}
- else if(s.id>=21){asset='upper-sheet.png';cols=5;rows=2;offset=s.id-21;ratio=1;}
- else{asset='story-sheet.png';cols=4;rows=5;offset=s.id-1;ratio=1.56;}
+ if(s.id>=56){asset='traditions-sheet.webp';cols=4;rows=2;offset=s.id-56;ratio=1;}
+ else if(s.id>=46){asset='a1-story-sheet.webp';cols=5;rows=2;offset=s.id-46;ratio=1;}
+ else if(s.id>=31){asset='culture-sheet.webp';cols=5;rows=3;offset=s.id-31;ratio=1;}
+ else if(s.id>=21){asset='upper-sheet.webp';cols=5;rows=2;offset=s.id-21;ratio=1;}
+ else{asset='story-sheet.webp';cols=4;rows=5;offset=s.id-1;ratio=1.56;}
  const x=(offset%cols)*100/(cols-1),y=Math.floor(offset/cols)*100/(rows-1);
  return '<div class="thumb illustrated" role="img" aria-label="'+esc(s.title)+' illustration"><div class="thumb-art" style="aspect-ratio:'+ratio+';background-image:url(assets/'+asset+');background-size:'+(cols*100)+'% '+(rows*100)+'%;background-position:'+x+'% '+y+'%"></div>'+(badge?'<span class="tag '+s.level.toLowerCase()+'">'+s.level+'</span>':'')+'</div>';
 };
